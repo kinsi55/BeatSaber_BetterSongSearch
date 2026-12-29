@@ -130,7 +130,7 @@ namespace BetterSongSearch.Configuration {
 
 			foreach(var t in split) {
 				// If it doesnt exist, the default for numbers is 0, and when we add that to an int nothing changes lohl
-				BSSFlowCoordinator.songDetails.tags.TryGetValue(t, out var x);
+				SongDetailsTags.Get(BSSFlowCoordinator.songDetails).TryGetValue(t, out var x);
 
 				res |= x;
 			}
