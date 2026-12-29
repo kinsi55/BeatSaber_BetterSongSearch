@@ -96,7 +96,7 @@ namespace BetterSongSearch.UI.SplitViews {
 
 		[UIComponent("genreList")] readonly CustomCellListTableData genreList = null;
 		internal void Reload() {
-			genreList.Data = BSSFlowCoordinator.songDetails.tags
+			genreList.Data = SongDetailsTags.Get(BSSFlowCoordinator.songDetails)
 				.Where(x => !FilterOptions.mapStyles.Contains(x.Key))
 				.OrderBy(x => x.Key)
 				.Select(x => new FilterPresetRow(x)).ToList<object>();
